@@ -17,8 +17,6 @@ const db=new pg.Client({
 });
 db.connect();
 
-// let books=[{title:"stories",rating:5,notes:"very good",date_read:4/4/2025,cover_url:"/images/book_image.jfif"},{title:"stories",rating:9,notes:"very good",date_read:4/4/2025,cover_url:"/images/book_image.jfif"}];
-
 async function getBookCover(title){
     const result=await axios.get(`https://openlibrary.org/search.json?title=${title}`);
     if (result.data.docs.length === 0) {
@@ -60,6 +58,7 @@ app.post("/add", async (req,res)=>{
         console.log(err)
     }
 });
+
 app.get("/book_details/:id",async(req,res)=>{
     const id=parseInt(req.params.id);
     const result= await db.query("SELECT * FROM book WHERE id=$1",[id])
@@ -67,6 +66,46 @@ app.get("/book_details/:id",async(req,res)=>{
 
     res.render("book_details.ejs",{book:book});
 });
+
+app.get("/delete/:id",async (req,res)=>{
+    const id=req.params.id;
+    try{
+        await db.query("DELETE FROM book WHERE id=$1 ",[id]);
+        res.redirect("/");
+
+    }catch(err) {
+
+        console.log(err)
+    }
+});
+
+
+app.get("/edit/:id",async (req,res)=>{
+    const id=parseInt(req.params.id);
+     try{
+    const result= await db.query("SELECT * FROM book WHERE id=$1",[id])
+    const book=result.rows[0];
+    res.render("edit_book.ejs",{book:book});
+
+    }catch(err) {
+
+        console.log(err)
+    }
+});
+app.post("/submit_edit/:id", async (req,res)=>{
+    const id=parseInt(req.params.id);
+    const edited_notes=req.body.edited_notes;
+    const edited_rating=req.body.edited_rating;
+    try{
+        await db.query("UPDATE book SET notes=$1,rating=$2 WHERE id=$3",[edited_notes,edited_rating,id]);
+        res.redirect(`/book_details/${id}`);
+
+    }catch(err){
+        console.log(err)
+    }
+
+})
+
 
 
 app.listen(port,()=>{

@@ -1,0 +1,33 @@
+<%- include("partials/header.ejs") %>
+
+<div class="book_details_body">
+
+    <div class="details_content">
+        <% if(locals.book) {%>
+            <div class="book_cover">
+                <img src=<%= book.cover_url %> alt="book cover image">
+            </div>
+            <div class="book_text_details">
+                <h2 class="book_title"><%= book.title %></h2>
+
+                <form action="/submit_edit/<%= book.id %>" method="post">
+                    <h5 class="book_notes">
+                        <span class="detail_color">book notes:</span><br>
+                        <textarea name="edited_notes" class="edited_notes" rows="4"><%= book.notes %></textarea>
+                    </h5>
+                    <h6 class="book_rating"><span class="detail_color">book rating:</span><br> <input type="number" max="10" min="0" name="edited_rating" class="edited_rating" value=<%= book.rating %>></h6>
+                    <h6 class="book_date"><span class="detail_color">date of read:</span><br> <%= book.date_read %></h6>
+                    <input type="submit" class="submit_edit" value="Done !">
+                </form>
+            </div>
+       
+        <% } %>
+
+    </div>
+
+</div>
+
+    
+   
+
+<%- include("partials/footer.ejs") %>

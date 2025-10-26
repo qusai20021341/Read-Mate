@@ -51,6 +51,8 @@ body{
     padding: 10px 30px;
     border-radius: 10px;
     text-align: center;
+    min-width: 400px;
+
     
 
 }
@@ -162,7 +164,12 @@ form .submit:hover{
     padding: 15px;
     color: white;
     border-radius: 10px;
+    margin:40px 0px;
+    min-width: 400px;
+
+
 }
+
 .book_cover{
     text-align: center;
     
@@ -175,6 +182,7 @@ form .submit:hover{
 }
 .book_title{
     text-align: center;
+    margin-bottom: 30px;
 }
 .book_notes{
     background-color: var(--body-color);
@@ -193,3 +201,53 @@ form .submit:hover{
 .detail_color{
     color: var(--secondary-color);
 }
+.edit{
+    background-color: var(--secondary-color);
+    border: none;
+    padding: 5px;
+    border-radius: 8px;
+}
+.delete{
+    background-color: var(--secondary-color);
+    border: none;
+    padding: 5px;
+    border-radius: 8px;
+
+}
+.edit:hover,.delete:hover{
+    background-color: gray;
+    color: white;
+}
+
+
+
+.delete a,.edit a{
+    text-decoration: none;
+    border: none;
+    color: black;
+}
+.edited_notes{
+    background-color:var(--header-color);
+    color: white;
+    border: none;
+    outline: none;
+    padding: 8px;
+    width: 90%;
+}
+.edited_rating{
+    background-color:var(--header-color);
+    color: white;
+    border: none;
+    outline: none;
+    padding: 8px;
+}
+.submit_edit{
+    background-color: var(--secondary-color);
+    width: 30%;
+}
+.submit_edit:hover{
+    background-color: gray;
+    color: white;
+}
+
+

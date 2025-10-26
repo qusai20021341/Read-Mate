@@ -14,12 +14,15 @@
                 <h6 class="book_date"><span class="detail_color">date of read:</span><br> <%= book.date_read %></h6>
 
             </div>
-
-
+            <button class="edit"><a href="/edit/<%= book.id %>">Edit</a></button>
+            <button class="delete"><a href="/delete/<%=book.id %>">Delete</a></button>
         <% } %>
 
     </div>
 
 </div>
+
+    
+   
 
 <%- include("partials/footer.ejs") %>
