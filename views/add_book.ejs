@@ -1,0 +1,37 @@
+<%- include("partials/header.ejs") %>
+
+<section class="add_book_body">
+    <div class="book_info">
+
+        
+            <form action="/add" method="post" class="book_info_form">
+
+            <div>
+                <label for="title">Book Title:</label><br>
+                <input type="text" id="title" name="title">
+            </div>
+
+            <div>
+                <label for="rating">Book Rating:</label><br>
+                <input type="number" id="rating" name="rating" min="0" max="10">
+            </div>
+
+            <div>
+                <label for="notes">Notes:</label><br>
+                <textarea name="notes" id="notes"></textarea>
+            </div>
+
+            <div>
+                <label for="date_read">Date Read:</label><br>
+                <input type="date" name="date_read" id="date_read" >
+            </div>
+            <div class="submitBtn">
+                <input type="submit" class="submit" value="Add Book">
+            </div>
+            
+        </form>
+       
+    </div>
+</section>
+
+<%- include("partials/footer.ejs") %>

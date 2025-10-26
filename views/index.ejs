@@ -1,0 +1,36 @@
+<%- include("partials/header.ejs") %>
+
+    <section class="body">
+        <div class="addNewBook-section">
+            <div class="addNewBook">
+                <h3>Read a new book? Tell us about it now!</h3>
+                <a href="/add_book"><button>Add New Book</button></a>
+            </div>
+        </div>
+
+        <div class="container-fluid ">
+            <div class="booksCards-section">
+            <% if(locals.books){%>
+            <% books.forEach(book => {%>
+                 <div class="card" style="width: 16rem;">
+                    <img src=<%= book.cover_url %> class="card-img-top cardImage" alt="book image">
+                    <div class="card-body">
+                        <h5 class="card-title"><%= book.title %></h5>
+                        <span>rate:</span>
+                        <div class="progress mb-4"role="progressbar" aria-label="Example 1px high" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" style="height: 15px;width: 50%; background-color: gray;">
+                            
+                            <div class="progress-bar" style=" background-color: #00ADB5;width: <%=book.rating%>0%"><%= book.rating %>/10</div>
+                        </div>
+                        <a href="/book_details/<%= book.id %>" class=" ">See More</a>
+                    </div>
+                </div>
+           <%  }); %>
+           
+          <% } %>
+
+           
+            </div>
+        </div>
+    </section>
+
+<%- include("partials/footer.ejs") %>

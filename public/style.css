@@ -1,0 +1,146 @@
+:root{
+    --header-color:#222831;
+    --body-color:#393E46;
+    --card-color:#EEEEEE;
+    --secondary-color:#00ADB5;
+
+
+}
+
+.caprasimo-regular {
+  font-family: "Caprasimo", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+body{
+    background-color:var(--header-color);
+}
+.navbar{
+    display: flex;
+    justify-content: center;
+    height: 100px;
+}
+.navbar a{
+    text-decoration: none;
+    color :var(--secondary-color);
+    font-size: 2.5rem;
+    font-family: "Caprasimo", serif;
+}
+.body{
+    background-color: var(--body-color);
+    min-height: calc(100vh - 100px);
+}
+.add_book_body{
+    background-color: var(--body-color);
+    min-height: calc(100vh - 100px);
+}
+.book_info{
+   
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 100px);
+    
+}
+.book_info_form{
+    background: var(--header-color);
+    width: 35%;
+    height: 60%;
+    padding: 10px 30px;
+    border-radius: 10px;
+    text-align: center;
+    
+
+}
+form label{
+    color: white;
+}
+form input{
+    margin-bottom: 10px;
+    border: none;
+    outline: none;
+    width: 50%;
+    padding: 5px;
+    border-radius: 10px;
+
+}
+form textarea{
+    width: 50%;
+    outline: none;
+    border: none;
+    border-radius: 10px;
+}
+form .submit{
+    margin-top: 30px;
+    padding: 8px;
+    border-radius: 8px;
+    background-color: var(--secondary-color);
+    color: white;
+}
+.submitBtn{
+    display: flex;
+    justify-content: center;
+}
+form .submit:hover{
+    background-color: gray;
+}
+.addNewBook-section{
+    display: flex;
+    justify-content: center;
+    padding: 20px 0px;
+    font-family:"Lora", serif;;
+}
+.addNewBook-section a{
+    text-decoration: none;
+    color: white ;
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+}
+.addNewBook-section h3{
+    color: white;
+}
+.addNewBook-section a button{
+    border: none;
+    padding: 8px;
+    border-radius: 5px;
+    background-color: var(--secondary-color);
+    color: white;
+}
+.addNewBook-section a button:hover{
+    background-color: gray;
+}
+.card{
+    background-color: var(--card-color);
+    border: none;
+}
+.card a{
+    background-color: var(--secondary-color);
+    text-decoration: none;
+    color: black;
+    padding: 10px;
+    border-radius: 8px;
+}
+.card a:hover{
+    background-color: var(--body-color);
+    color: white;
+}
+.booksCards-section{
+    padding: 30px 30px;
+    display: flex;
+    justify-content: start;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.cardImage{
+    height: 150px;
+}
+.footer{
+    color: white;
+}
+.footer p{
+    padding: 20px 0px;
+    text-align: center;   
+}
