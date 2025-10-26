@@ -144,3 +144,52 @@ form .submit:hover{
     padding: 20px 0px;
     text-align: center;   
 }
+.book_details_body{
+    min-height: calc(100vh - 100px);
+    background-color: var(--body-color);
+}
+.book_details_body{
+    background-color: var(--body-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.details_content{
+
+    background-color: var(--header-color);
+    width: 40%;
+    min-height: 500px;
+    padding: 15px;
+    color: white;
+    border-radius: 10px;
+}
+.book_cover{
+    text-align: center;
+    
+   
+}
+.book_cover img{
+    max-height: 300px;
+    object-fit: contain;
+
+}
+.book_title{
+    text-align: center;
+}
+.book_notes{
+    background-color: var(--body-color);
+    padding: 10px;
+    min-height: 90px;
+    width: 100%;
+}
+.book_rating{
+    background-color: var(--body-color);
+    padding: 10px;
+}
+.book_date{
+    background-color: var(--body-color);
+    padding: 10px;
+}
+.detail_color{
+    color: var(--secondary-color);
+}

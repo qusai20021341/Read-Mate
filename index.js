@@ -60,6 +60,13 @@ app.post("/add", async (req,res)=>{
         console.log(err)
     }
 });
+app.get("/book_details/:id",async(req,res)=>{
+    const id=parseInt(req.params.id);
+    const result= await db.query("SELECT * FROM book WHERE id=$1",[id])
+    const book=result.rows[0];
+
+    res.render("book_details.ejs",{book:book});
+});
 
 
 app.listen(port,()=>{
